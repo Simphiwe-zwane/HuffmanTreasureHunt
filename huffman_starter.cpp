@@ -1,6 +1,6 @@
 // ============================================================================
 //  THE HUFFMAN TREASURE HUNT - starter file (C++17)
-//  Pair: ______________________  &  ______________________
+//  Pair: Baruch  &  Simphiwe
 //
 //  Rule: decode every clue with YOUR OWN program. No AI, no online tools,
 //        no other pair's code. The final message is opened live.
@@ -48,13 +48,77 @@ vector<string> partsOf(const string& path) {
 // Keeps only the '0' and '1' characters (removes line breaks).
 string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c == '1') b += c; return b; }
 
+
 // ------------------------------------------------------------ your code ----
 // Design is YOUR decision. For each step, decide which data structures and
 // helper functions you need, write them above, and return the step's answer
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
-string solveStep1()  { /* s1_text.txt            */ return ""; }
+//Driver: Simphiwe
+string solveStep1()  { 
+    struct A{
+        char key;
+        int value;
+    };
+    unordered_map<char, int> occurences;
+    vector<A> S;
+    vector<char> Seen;
+    A temp;
+    string output;
+
+    string text = readFile("s1_text.txt");
+    
+    //for (int i = 0; i < text.size(); i++) { text[i] = tolower(text[i]);}
+
+    for (int i = 0; i < text.size(); i++){
+        if (find(Seen.begin(), Seen.end(), text[i]) != Seen.end()){
+            
+            for (int j = 0; j < S.size(); j++){
+                if (S[j].key == text[i]){
+                    S[j].value++;
+                }
+            }
+
+        }
+        else{
+            temp.key = text[i];
+            temp.value = 1;
+            S.push_back(temp);
+            Seen.push_back(temp.key);
+        }
+
+    }
+
+
+    for (int i = 0; i < S.size(); i++){
+        for (int j = 0; j < S.size() - 1; j++){
+            if (S[j+1].value > S[j].value){
+                temp = S[j];
+                S[j] = S[j+1];
+                S[j+1] = temp;
+
+            }
+            else {
+                if (S[j+1].value == S[j].value) {
+                    if (S[j+1].key < S[j].key) {
+                        temp = S[j];
+                        S[j] = S[j+1];
+                        S[j+1] = temp;
+
+                    }
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < S.size(); i++){
+        output += S[i].key;
+    }
+
+
+    return output; 
+}
 string solveStep2()  { /* s2_table.txt           */ return ""; }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
